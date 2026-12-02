@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Welcome to Fictional University</h1>
+  <p>A modern university offering programs in science and technology.
+     Browse our departments and stay updated with the latest announcements.</p>
+</div>
+
+<h2>Recent announcements</h2>
+{% for n in news %}
+  <div class="card">
+    <h3>{{ n.title }}</h3>
+    <p>{{ n.content }}</p>
+    <small>{{ n.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+  </div>
+{% else %}
+  <p>No announcements yet.</p>
+{% endfor %}
+{% endblock %}

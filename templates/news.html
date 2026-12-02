@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>News and Announcements</h1>
+{% for n in news %}
+  <div class="card">
+    <h3>{{ n.title }}</h3>
+    <p>{{ n.content }}</p>
+    <small>{{ n.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+  </div>
+{% else %}
+  <p>No announcements yet.</p>
+{% endfor %}
+{% endblock %}

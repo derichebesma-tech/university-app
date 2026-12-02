@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Administration</h1>
+
+<div class="card">
+  <h3>Add announcement</h3>
+  <form method="post" action="{{ url_for('add') }}">
+    <input name="title" placeholder="Title" required>
+    <textarea name="content" rows="3" placeholder="Content" required></textarea>
+    <button type="submit">Add</button>
+  </form>
+</div>
+
+<h3>Existing announcements</h3>
+{% for n in news %}
+  <div class="card">
+    <h4>{{ n.title }}</h4>
+    <p>{{ n.content }}</p>
+    <div class="row">
+      <a class="btn" href="{{ url_for('edit', id=n.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete', id=n.id) }}"
+            onsubmit="return confirm('Delete this announcement?');">
+        <button class="danger" type="submit">Delete</button>
+      </form>
+    </div>
+  </div>
+{% endfor %}
+{% endblock %}
