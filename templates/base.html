@@ -4,24 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fictional University</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
-    nav { background: #1f3b5c; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
-    nav a { color: #fff; text-decoration: none; }
-    nav .right { margin-left: auto; }
-    main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
-    .card { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-    .card small { color: #777; }
-    input, textarea { width: 100%; padding: 8px; margin: 6px 0 12px; box-sizing: border-box; }
-    button, .btn { background: #1f3b5c; color: #fff; border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 14px; }
-    .danger { background: #b83232; }
-    .error { color: #b83232; }
-    .row { display: flex; gap: 8px; align-items: center; }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <nav>
-    <strong style="color:#fff">Fictional University</strong>
+    <strong class="brand">Fictional University</strong>
     <a href="{{ url_for('home') }}">Home</a>
     <a href="{{ url_for('departments') }}">Departments</a>
     <a href="{{ url_for('news') }}">News</a>

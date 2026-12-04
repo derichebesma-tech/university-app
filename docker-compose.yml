@@ -1,24 +1,26 @@
 services:
   db:
     image: postgres:16
+    container_name: university-db
+    restart: unless-stopped
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
     volumes:
-      - pgdata:/var/lib/postgresql/data      # persistence
+      - pgdata:/var/lib/postgresql/data
     networks: [backend]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
       retries: 10
-      container_name: uni-db
-      restart: unless-stopped
 
   web:
     build: .
+    container_name: university-web
+    restart: unless-stopped
     ports:
-      - "5000:5000"                          
+      - "5000:5000"
     environment:
       DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
       SECRET_KEY: ${SECRET_KEY}
@@ -28,11 +30,9 @@ services:
       db:
         condition: service_healthy
     networks: [backend]
-    container_name: uni-web
-    restart: unless-stopped
+
 networks:
   backend:
 
 volumes:
   pgdata:
-

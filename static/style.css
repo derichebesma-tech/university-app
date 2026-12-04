@@ -1,0 +1,66 @@
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+  color: #222;
+  line-height: 1.5;
+}
+
+/* Navbar */
+nav {
+  background: #1f3b5c;
+  padding: 12px 24px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+nav a { color: #fff; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav .brand { color: #fff; font-weight: bold; }
+nav .right { margin-left: auto; display: flex; gap: 16px; }
+
+/* Layout */
+main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+h1 { color: #1f3b5c; }
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+}
+.card small { color: #777; }
+
+/* Forms */
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+/* Buttons */
+button, .btn {
+  background: #1f3b5c;
+  color: #fff;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-block;
+}
+button:hover, .btn:hover { opacity: .9; }
+.danger { background: #b83232; }
+
+/* Messages and helpers */
+.error { color: #b83232; }
+.row { display: flex; gap: 8px; align-items: center; }
